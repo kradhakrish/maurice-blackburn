@@ -14,6 +14,7 @@ import {
   toCamelCase,
   toClassName,
 } from './aem.js';
+import initTarget from './target.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
   const innerTT = window.trustedTypes.createPolicy('tt-inner', {
@@ -190,11 +191,19 @@ export function decorateMain(main) {
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
   decorateTemplateAndTheme();
+  const targetReady = initTarget();
   const main = doc.querySelector('main');
   if (main) {
     decorateMain(main);
     document.body.classList.add('appear');
-    await loadSection(main.querySelector('.section'), waitForFirstImage);
+    await targetReady;
+    // yield so at.js work and LCP rendering don't land in one long task
+    await new Promise((resolve) => {
+      setTimeout(async () => {
+        await loadSection(main.querySelector('.section'), waitForFirstImage);
+        resolve();
+      }, 0);
+    });
   }
 
   try {

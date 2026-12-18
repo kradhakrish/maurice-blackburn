@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:rep="internal" xmlns:mix="http://www.jcp.org/jcr/mix/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0"
+    cq:conf="/conf/global"
+    jcr:mixinTypes="[mix:referenceable,rep:AccessControllable]"
+    jcr:primaryType="sling:Folder"
+    jcr:uuid="746262f3-ff22-47c1-948f-2e74107c8e33"/>
